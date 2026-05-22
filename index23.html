@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UK Realty Istanbul | Premium Gayrimenkul Danışmanlığı</title>
+<meta name="description" content="İstanbul'da satılık, kiralık ve yatırım amaçlı gayrimenkuller için premium danışmanlık. UK Realty Istanbul."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1D3A;
+  --navy2:#163058;
+  --navy3:#1e4080;
+  --gold:#C9A96E;
+  --gold2:#e8c990;
+  --white:#FFFFFF;
+  --cream:#FAFAF8;
+  --gray1:#F5F5F3;
+  --gray2:#E8E8E4;
+  --gray3:#AEAEAD;
+  --text:#0B1D3A;
+  --text2:#3A4A65;
+  --text3:#7A8AA0;
+  --green:#25D366;
+  --r:14px;
+  --tr:0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--white);color:var(--text);line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--navy);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(11,29,58,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s}
+.cursor.hov{width:14px;height:14px;background:var(--gold)}
+.cursor-ring.hov{width:44px;height:44px;opacity:.25}
+
+/* WA FLOATING */
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:500;width:60px;height:60px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(37,211,102,.4);text-decoration:none;font-size:1.6rem;transition:all var(--tr);cursor:none;animation:waPulse 2.5s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 12px 40px rgba(37,211,102,.55)}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 32px rgba(37,211,102,.4),0 0 0 0 rgba(37,211,102,.3)}50%{box-shadow:0 8px 32px rgba(37,211,102,.4),0 0 0 14px rgba(37,211,102,0)}}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 56px;height:74px;display:flex;align-items:center;justify-content:space-between}
+.header::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);backdrop-filter:blur(0);transition:all var(--tr);z-index:-1;border-bottom:1px solid transparent}
+.header.sc::before{background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom-color:var(--gray2)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--navy);text-decoration:none;letter-spacing:.04em;white-space:nowrap}
+.logo em{font-style:italic;color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.78rem;font-weight:500;color:var(--text2);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;position:relative;transition:color var(--tr)}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width var(--tr)}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--navy)!important;color:white!important;padding:9px 22px;border-radius:4px;letter-spacing:.08em}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--navy2)!important;transform:translateY(-1px);box-shadow:0 8px 24px rgba(11,29,58,.22)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--navy);border-radius:2px;transition:all var(--tr)}
+.mob-menu{display:none;position:fixed;top:74px;left:0;right:0;background:white;border-bottom:1px solid var(--gray2);padding:20px 28px;flex-direction:column;gap:4px;z-index:199;box-shadow:0 16px 48px rgba(11,29,58,.08)}
+.mob-menu.open{display:flex}
+.mob-menu a{color:var(--text2);text-decoration:none;font-size:.9rem;padding:10px 0;border-bottom:1px solid var(--gray1);letter-spacing:.04em}
+.mob-menu a:last-child{border:none;margin-top:8px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--white)}
+.hero-orbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.06}
+.orb1{width:600px;height:600px;background:var(--navy);right:-100px;top:-100px}
+.orb2{width:400px;height:400px;background:var(--gold);right:200px;bottom:-50px}
+.hero-lines{position:absolute;right:0;top:0;bottom:0;width:50%;opacity:.04;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:120px 56px 80px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-left{}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before,.eyebrow::after{content:'';width:24px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,5.2rem);font-weight:300;color:var(--navy);line-height:1.05;margin-bottom:24px;animation:fadeUp .9s .3s both}
+.hero h1 strong{font-weight:600;display:block}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-p{font-size:.95rem;color:var(--text3);line-height:1.8;font-weight:300;margin-bottom:40px;animation:fadeUp .9s .5s both;max-width:440px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;animation:fadeUp .9s .7s both}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:36px;border-top:1px solid var(--gray2);animation:fadeUp .9s .9s both}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--navy);line-height:1}
+.hstat-l{font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+
+/* HERO 3D CARDS */
+.hero-right{position:relative;perspective:1000px;animation:fadeIn 1s .5s both}
+.h3d-wrap{position:relative;height:420px}
+.h3d-main{position:absolute;width:100%;background:white;border-radius:20px;padding:36px;box-shadow:0 40px 80px rgba(11,29,58,.14),0 0 0 1px rgba(11,29,58,.04);animation:float3d 7s ease-in-out infinite;transform-style:preserve-3d}
+.h3d-main::before{content:'';position:absolute;inset:0;border-radius:20px;background:linear-gradient(135deg,rgba(201,169,110,.07) 0%,transparent 60%);pointer-events:none}
+.h3d-icon{width:48px;height:48px;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:20px}
+.h3d-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.h3d-sub{font-size:.78rem;color:var(--text3);margin-bottom:22px}
+.h3d-tags{display:flex;gap:8px;flex-wrap:wrap}
+.h3d-tag{background:var(--gray1);color:var(--text2);font-size:.7rem;padding:4px 12px;border-radius:20px;font-weight:500}
+.h3d-tag.on{background:var(--navy);color:white}
+.h3d-b1{position:absolute;top:-18px;right:-20px;width:158px;background:white;border-radius:14px;padding:18px;box-shadow:0 16px 40px rgba(11,29,58,.1);animation:float3d 5s 1s ease-in-out infinite}
+.h3d-b2{position:absolute;bottom:-16px;left:-18px;width:145px;background:var(--navy);border-radius:14px;padding:16px;box-shadow:0 16px 32px rgba(11,29,58,.25);animation:float3d 6s 2s ease-in-out infinite}
+.mini-n{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;color:var(--navy);line-height:1}
+.mini-l{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.h3d-b2 .mini-n{color:white}
+.h3d-b2 .mini-l{color:rgba(255,255,255,.45)}
+
+/* BUTTONS */
+.btn-p{background:var(--navy);color:white;padding:13px 28px;border-radius:4px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none;cursor:none;transition:all var(--tr);display:inline-flex;align-items:center;gap:8px}
+.btn-p:hover{background:var(--navy2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(11,29,58,.22)}
+.btn-o{background:transparent;color:var(--navy);padding:12px 28px;border-radius:4px;border:1.5px solid var(--navy);font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:none;transition:all var(--tr);display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:var(--navy);color:white;transform:translateY(-2px)}
+.btn-g{background:var(--gold);color:white;padding:13px 28px;border-radius:4px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none;cursor:none;transition:all var(--tr);display:inline-flex;align-items:center;gap:8px}
+.btn-g:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,169,110,.35)}
+.btn-wa{background:var(--green);color:white;padding:13px 28px;border-radius:4px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:none;cursor:none;transition:all var(--tr);display:inline-flex;align-items:center;gap:8px}
+.btn-wa:hover{background:#1ab954;transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.35)}
+
+/* SECTION BASICS */
+.sec{padding:96px 56px;max-width:1200px;margin:0 auto}
+.sec-bg{background:var(--cream);padding:96px 56px}
+.sec-bg .si{max-width:1200px;margin:0 auto}
+.sec-navy{background:var(--navy);padding:96px 56px}
+.sec-navy .si{max-width:1200px;margin:0 auto}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:14px}
+.sec-navy .tag{color:var(--gold2)}
+.ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,3rem);font-weight:300;color:var(--navy);line-height:1.15;margin-bottom:18px}
+.sec-navy .ttl{color:white}
+.ttl strong{font-weight:600}
+.ttl em{font-style:italic;color:var(--gold)}
+.dsc{font-size:.92rem;color:var(--text3);line-height:1.8;font-weight:300;max-width:520px}
+.sec-navy .dsc{color:rgba(255,255,255,.45)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gray2),transparent);max-width:1200px;margin:0 auto}
+
+/* PORTFOLIO */
+.port-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;margin-top:8px}
+.pf{background:none;border:1px solid var(--gray2);color:var(--text3);padding:7px 18px;border-radius:20px;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.06em;cursor:none;transition:all var(--tr)}
+.pf.active,.pf:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{background:white;border-radius:16px;border:1px solid var(--gray2);overflow:hidden;transition:all .5s var(--tr);cursor:none;position:relative}
+.pcard:hover{transform:translateY(-8px);box-shadow:0 24px 56px rgba(11,29,58,.12);border-color:transparent}
+.pcard-img{height:200px;background:var(--gray1);position:relative;overflow:hidden}
+.pcard-img-inner{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--tr)}
+.pcard:hover .pcard-img-inner{transform:scale(1.06)}
+.pcard-badge{position:absolute;top:14px;left:14px;padding:4px 12px;border-radius:20px;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.badge-satilik{background:var(--navy);color:white}
+.badge-kiralik{background:var(--gold);color:white}
+.badge-satilik-alt{background:#6B46C1;color:white}
+.pcard-body{padding:22px}
+.pcard-loc{font-size:.72rem;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.pcard-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--navy);margin-bottom:10px;line-height:1.3}
+.pcard-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--navy);margin-bottom:14px}
+.pcard-price span{font-size:.78rem;font-weight:400;color:var(--text3);margin-left:4px}
+.pcard-features{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--gray1);padding-top:14px}
+.pcf{font-size:.72rem;color:var(--text3);display:flex;align-items:center;gap:4px}
+.pcard-cta{display:flex;gap:8px;margin-top:16px}
+.pcard-cta a{flex:1;padding:9px;text-align:center;border-radius:6px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:5px;cursor:none}
+.pcard-cta .pc-detail{background:var(--gray1);color:var(--navy);border:1px solid var(--gray2)}
+.pcard-cta .pc-detail:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.pcard-cta .pc-wa{background:var(--green);color:white}
+.pcard-cta .pc-wa:hover{background:#1ab954}
+.port-empty{display:none;grid-column:1/-1;text-align:center;padding:60px;color:var(--text3);font-size:.9rem}
+
+/* PLACEHOLDER IMAGES */
+.img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;overflow:hidden}
+.img-p1{background:linear-gradient(135deg,#e8e8e4 0%,#d4d4ce 100%)}
+.img-p2{background:linear-gradient(135deg,#dde4ec 0%,#c5d0de 100%)}
+.img-p3{background:linear-gradient(135deg,#e4e0d8 0%,#cec8bc 100%)}
+.img-p4{background:linear-gradient(135deg,#dde8e0 0%,#c5d8cc 100%)}
+.img-p5{background:linear-gradient(135deg,#e8dde4 0%,#d8c5d0 100%)}
+.img-p6{background:linear-gradient(135deg,#e0e4e8 0%,#ccCfd4 100%)}
+.img-label{position:absolute;bottom:0;left:0;right:0;background:rgba(11,29,58,.5);color:white;font-size:.72rem;padding:8px 14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-family:'Jost',sans-serif}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(11,29,58,.6);z-index:800;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:20px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn .35s var(--tr)}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-img{height:260px;position:relative;overflow:hidden;border-radius:20px 20px 0 0}
+.modal-img .img-placeholder{height:100%}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;background:white;border:none;border-radius:50%;cursor:none;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:all var(--tr);z-index:2}
+.modal-close:hover{background:var(--navy);color:white}
+.modal-body{padding:32px}
+.modal-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.modal-loc{font-size:.75rem;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--navy);margin-bottom:8px}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--navy);margin-bottom:20px}
+.modal-features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;padding:20px;background:var(--gray1);border-radius:12px}
+.mf{text-align:center}
+.mf-val{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--navy)}
+.mf-label{font-size:.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.modal-desc{font-size:.88rem;color:var(--text2);line-height:1.8;font-weight:300;margin-bottom:24px}
+.modal-btns{display:flex;gap:10px;flex-wrap:wrap}
+.modal-btns a{flex:1;min-width:140px;justify-content:center;text-align:center}
+
+/* SERVICES */
+.srv-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--gray2);border-radius:20px;overflow:hidden;margin-top:56px}
+.srv{background:white;padding:44px;position:relative;overflow:hidden;transition:all var(--tr)}
+.srv::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height .5s}
+.srv:hover{background:var(--cream)}
+.srv:hover::before{height:100%}
+.srv-n{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--gray2);line-height:1;margin-bottom:18px;transition:color var(--tr)}
+.srv:hover .srv-n{color:var(--gold2)}
+.srv h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--navy);margin-bottom:10px}
+.srv-p{font-size:.85rem;color:var(--text3);line-height:1.7;font-weight:300;margin-bottom:22px}
+.srv-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.srv-list li{display:flex;align-items:flex-start;gap:9px;font-size:.82rem;color:var(--text2)}
+.srv-list li::before{content:'';width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0;margin-top:6px}
+.srv-link{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap var(--tr)}
+.srv-link:hover{gap:12px;color:var(--gold)}
+
+/* KAZAN */
+.ksteps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.kstep{perspective:700px;cursor:none}
+.kstep-inner{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:28px;transition:all .5s var(--tr);transform-style:preserve-3d}
+.kstep:hover .kstep-inner{transform:rotateX(-8deg) rotateY(6deg);background:rgba(255,255,255,.09);border-color:rgba(201,169,110,.3);box-shadow:0 24px 48px rgba(0,0,0,.3)}
+.kstep-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(255,255,255,.08);line-height:1;margin-bottom:14px;transition:color var(--tr)}
+.kstep:hover .kstep-n{color:var(--gold)}
+.kstep-inner h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:white;margin-bottom:8px}
+.kstep-inner p{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7;font-weight:300}
+.knote{margin-top:44px;padding:22px 28px;background:rgba(255,255,255,.03);border-left:2px solid var(--gold);color:rgba(255,255,255,.38);font-size:.8rem;line-height:1.7;font-weight:300;max-width:660px}
+.knote strong{color:rgba(255,255,255,.6)}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--gray2);border-radius:20px;overflow:hidden;margin-top:56px}
+.wcard{background:white;padding:36px;transition:all var(--tr);cursor:none;position:relative;overflow:hidden}
+.wcard:hover{background:var(--navy);transform:scale(1.02);z-index:1;border-radius:14px;box-shadow:0 20px 48px rgba(11,29,58,.18)}
+.w-icon{font-size:1.8rem;margin-bottom:14px;display:block;transition:transform var(--tr)}
+.wcard:hover .w-icon{transform:scale(1.15) rotate(-5deg)}
+.wcard h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--navy);margin-bottom:7px;transition:color var(--tr)}
+.wcard:hover h3{color:white}
+.wcard p{font-size:.8rem;color:var(--text3);line-height:1.7;font-weight:300;transition:color var(--tr)}
+.wcard:hover p{color:rgba(255,255,255,.48)}
+
+/* FORM */
+.form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.form-left .tag{color:var(--gold)}
+.form-left h2{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--navy);line-height:1.15;margin-bottom:14px}
+.form-left h2 em{font-style:italic;color:var(--gold)}
+.form-left p{font-size:.88rem;color:var(--text3);line-height:1.8;font-weight:300;margin-bottom:32px}
+.cinfo{display:flex;flex-direction:column;gap:14px}
+.ci{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text2);font-size:.85rem;transition:color var(--tr)}
+.ci:hover{color:var(--navy)}
+.ci-icon{width:42px;height:42px;border:1px solid var(--gray2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--tr);flex-shrink:0}
+.ci:hover .ci-icon{background:var(--navy);border-color:var(--navy)}
+.form-card{background:var(--cream);border-radius:20px;padding:44px;border:1px solid var(--gray2)}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg label{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.fg input,.fg select,.fg textarea{background:white;border:1px solid var(--gray2);border-radius:8px;padding:11px 14px;color:var(--navy);font-family:'Jost',sans-serif;font-size:.88rem;font-weight:300;outline:none;width:100%;transition:border-color var(--tr);cursor:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--navy)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--gray3)}
+.fg textarea{resize:vertical;min-height:80px}
+.wa-submit{width:100%;background:var(--green);color:white;border:none;padding:14px;border-radius:8px;font-family:'Jost',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:none;display:flex;align-items:center;justify-content:center;gap:10px;transition:all var(--tr);margin-top:4px}
+.wa-submit:hover{background:#1ab954;transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,211,102,.3)}
+
+/* CTA */
+.cta-sec{padding:96px 56px;text-align:center;position:relative;overflow:hidden;background:white}
+.cta-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(201,169,110,.05) 0%,transparent 70%);pointer-events:none}
+.cta-sec h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:300;color:var(--navy);line-height:1.1;margin-bottom:14px}
+.cta-sec h2 em{font-style:italic;color:var(--gold)}
+.cta-sec p{color:var(--text3);font-size:.92rem;margin-bottom:40px;font-weight:300}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+.footer{background:var(--navy);padding:64px 56px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:white;margin-bottom:12px}
+.flogo em{font-style:italic;color:var(--gold)}
+.fdesc{font-size:.8rem;color:rgba(255,255,255,.35);line-height:1.8;font-weight:300;max-width:260px;margin-bottom:20px}
+.fsocial{display:flex;gap:10px}
+.fs-icon{width:36px;height:36px;border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;color:rgba(255,255,255,.5);transition:all var(--tr)}
+.fs-icon:hover{background:var(--gold);border-color:var(--gold);color:white}
+.fcol h4{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px}
+.fcol a{display:block;color:rgba(255,255,255,.48);text-decoration:none;font-size:.8rem;margin-bottom:9px;transition:color var(--tr);font-weight:300}
+.fcol a:hover{color:var(--gold)}
+.fline{border:none;border-top:1px solid rgba(255,255,255,.06);margin-bottom:22px}
+.fbot{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:8px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float3d{
+  0%,100%{transform:translateY(0) rotateX(0) rotateY(-6deg)}
+  33%{transform:translateY(-14px) rotateX(3deg) rotateY(4deg)}
+  66%{transform:translateY(-7px) rotateX(-2deg) rotateY(-3deg)}
+}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s var(--tr),transform .8s var(--tr)}
+.rev.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-right,.h3d-wrap{display:none}
+  .hero-content{grid-template-columns:1fr}
+  .ftop{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hbg{display:flex}
+  .header,.mob-menu{padding-left:28px;padding-right:28px}
+  .hero-content,.sec,.cta-sec,.form-wrap{padding-left:28px;padding-right:28px}
+  .sec-bg{padding-left:28px;padding-right:28px}
+  .sec-navy{padding-left:28px;padding-right:28px}
+  .footer{padding-left:28px;padding-right:28px}
+  .hero-content{padding-top:110px;padding-bottom:60px}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .srv-grid{grid-template-columns:1fr}
+  .ksteps{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .form-wrap{grid-template-columns:1fr;gap:44px}
+  .wa-float{bottom:20px;right:20px;width:52px;height:52px;font-size:1.4rem}
+  .modal-features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .port-grid{grid-template-columns:1fr}
+  .ksteps{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .cta-btns{flex-direction:column;align-items:stretch}
+  .cta-btns a{justify-content:center}
+  .hero-stats{flex-wrap:wrap;gap:20px}
+  .fgrid{grid-template-columns:1fr}
+  .ftop{grid-template-columns:1fr}
+  .modal-btns{flex-direction:column}
+  .modal-btns a{min-width:unset}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- WA FLOATING BUTTON -->
+<a href="https://wa.me/905369195896?text=Merhaba%2C%20UK%20Realty%20Istanbul%20web%20sitesi%20%C3%BCzerinden%20bilgi%20almak%20istiyorum." target="_blank" class="wa-float" title="WhatsApp ile Yaz">💬</a>
+
+<!-- HEADER -->
+<header class="header" id="hdr">
+  <a href="#" class="logo">UK Realty <em>Istanbul</em></a>
+  <div class="nav-links">
+    <a href="#portfoy">Portföy</a>
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#kazan">Kazan Kazan</a>
+    <a href="#form">İletişim</a>
+    <a href="#form" class="nav-cta">Bilgi Bırak</a>
+  </div>
+  <button class="hbg" onclick="toggleNav()" aria-label="Menü"><span></span><span></span><span></span></button>
+</header>
+<div class="mob-menu" id="mobNav">
+  <a href="#portfoy" onclick="toggleNav()">Portföy</a>
+  <a href="#hizmetler" onclick="toggleNav()">Hizmetler</a>
+  <a href="#kazan" onclick="toggleNav()">Kazan Kazan</a>
+  <a href="#form" onclick="toggleNav()">İletişim</a>
+  <a href="#form" class="btn-p" style="justify-content:center" onclick="toggleNav()">Bilgi Bırak</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="eyebrow" style="animation:fadeUp .9s .1s both">İstanbul · Premium Gayrimenkul</div>
+      <h1>Gayrimenkulünüzü<br><em>Doğru Ellere</em><br><strong>Emanet Edin</strong></h1>
+      <p class="hero-p">Satış, kiralama ve yatırım amaçlı gayrimenkulleriniz için modern pazarlama, doğru fiyat analizi ve güvenilir danışmanlık.</p>
+      <div class="hero-btns">
+        <a href="#form" class="btn-p">Dairemi Satmak İstiyorum →</a>
+        <a href="#form" class="btn-o">Kiraya Vermek İstiyorum</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">%100</div><div class="hstat-l">Dijital Pazarlama</div></div>
+        <div><div class="hstat-n">360°</div><div class="hstat-l">Süreç Yönetimi</div></div>
+        <div><div class="hstat-n">İstanbul</div><div class="hstat-l">Tüm İlçeler</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="h3d-wrap">
+        <div class="h3d-main" id="h3d">
+          <div class="h3d-icon">🏢</div>
+          <div class="h3d-title">Profesyonel Danışmanlık</div>
+          <div class="h3d-sub">Başlangıçtan kapanışa tüm süreç</div>
+          <div class="h3d-tags">
+            <span class="h3d-tag on">Satış</span>
+            <span class="h3d-tag">Kiralama</span>
+            <span class="h3d-tag">Portföy</span>
+            <span class="h3d-tag">Kazan Kazan</span>
+          </div>
+        </div>
+        <div class="h3d-b1"><div class="mini-n">Hızlı</div><div class="mini-l">Geri Dönüş</div></div>
+        <div class="h3d-b2"><div class="mini-n">✓</div><div class="mini-l">Güvenilir</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PORTFÖY -->
+<section id="portfoy" class="sec">
+  <div class="rev"><span class="tag">Güncel Portföy</span></div>
+  <h2 class="ttl rev d1">Seçili <strong>Gayrimenkuller</strong></h2>
+  <p class="dsc rev d2">Satılık, kiralık ve yatırımlık portföylerimizi inceleyin. Her biri için WhatsApp üzerinden anında iletişime geçebilirsiniz.</p>
+
+  <div class="port-filters rev d2">
+    <button class="pf active" onclick="filterPort('tumu',this)">Tümü</button>
+    <button class="pf" onclick="filterPort('satilik',this)">Satılık</button>
+    <button class="pf" onclick="filterPort('kiralik',this)">Kiralık</button>
+    <button class="pf" onclick="filterPort('satilik-alt',this)">Satılık Alt Kat Perakende</button>
+  </div>
+
+  <div class="port-grid" id="portGrid">
+
+    <!-- Kart 1 -->
+    <div class="pcard rev d1" data-type="satilik">
+      <div class="pcard-img">
+        <div class="img-placeholder img-p2">
+          <div class="img-label">Ataşehir · Residence</div>
+        </div>
+        <span class="pcard-badge badge-satilik">Satılık</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-loc">📍 Ataşehir, İstanbul</div>
+        <div class="pcard-title">Ataşehir Premium Residence 3+1</div>
+        <div class="pcard-price">₺ 7.500.000 <span>TL</span></div>
+        <div class="pcard-features">
+          <span class="pcf">🛏 3+1</span>
+          <span class="pcf">📐 148 m²</span>
+          <span class="pcf">🏢 12. Kat</span>
+          <span class="pcf">🚗 2 Otopark</span>
+        </div>
+        <div class="pcard-cta">
+          <a href="#" class="pc-detail" onclick="openModal(0);return false">Detay Gör</a>
+          <a href="https://wa.me/905369195896?text=Merhaba%2C%20Ataşehir%203%2B1%20Residence%20için%20bilgi%20almak%20istiyorum." target="_blank" class="pc-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 2 -->
+    <div class="pcard rev d2" data-type="kiralik">
+      <div class="pcard-img">
+        <div class="img-placeholder img-p3">
+          <div class="img-label">Kadıköy · Modern Daire</div>
+        </div>
+        <span class="pcard-badge badge-kiralik">Kiralık</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-loc">📍 Kadıköy, İstanbul</div>
+        <div class="pcard-title">Kadıköy Merkez 2+1 Modern Daire</div>
+        <div class="pcard-price">₺ 38.000 <span>/ Ay</span></div>
+        <div class="pcard-features">
+          <span class="pcf">🛏 2+1</span>
+          <span class="pcf">📐 90 m²</span>
+          <span class="pcf">🏢 3. Kat</span>
+          <span class="pcf">🌿 Balkon</span>
+        </div>
+        <div class="pcard-cta">
+          <a href="#" class="pc-detail" onclick="openModal(1);return false">Detay Gör</a>
+          <a href="https://wa.me/905369195896?text=Merhaba%2C%20Kadıköy%202%2B1%20kiralık%20daire%20için%20bilgi%20almak%20istiyorum." target="_blank" class="pc-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 3 -->
+    <div class="pcard rev d3" data-type="satilik">
+      <div class="pcard-img">
+        <div class="img-placeholder img-p1">
+          <div class="img-label">Beşiktaş · Deniz Manzaralı</div>
+        </div>
+        <span class="pcard-badge badge-satilik">Satılık</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-loc">📍 Beşiktaş, İstanbul</div>
+        <div class="pcard-title">Beşiktaş Deniz Manzaralı 4+1 Villa Dairesi</div>
+        <div class="pcard-price">₺ 18.500.000 <span>TL</span></div>
+        <div class="pcard-features">
+          <span class="pcf">🛏 4+1</span>
+          <span class="pcf">📐 220 m²</span>
+          <span class="pcf">🏢 Penthouse</span>
+          <span class="pcf">🌊 Deniz Manzarası</span>
+        </div>
+        <div class="pcard-cta">
+          <a href="#" class="pc-detail" onclick="openModal(2);return false">Detay Gör</a>
+          <a href="https://wa.me/905369195896?text=Merhaba%2C%20Beşiktaş%204%2B1%20deniz%20manzaralı%20daire%20için%20bilgi%20almak%20istiyorum." target="_blank" class="pc-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 4 -->
+    <div class="pcard rev d1" data-type="kiralik">
+      <div class="pcard-img">
+        <div class="img-placeholder img-p4">
+          <div class="img-label">Maltepe · Aile Dairesi</div>
+        </div>
+        <span class="pcard-badge badge-kiralik">Kiralık</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-loc">📍 Maltepe, İstanbul</div>
+        <div class="pcard-title">Maltepe Sahil 3+1 Geniş Aile Dairesi</div>
+        <div class="pcard-price">₺ 28.000 <span>/ Ay</span></div>
+        <div class="pcard-features">
+          <span class="pcf">🛏 3+1</span>
+          <span class="pcf">📐 130 m²</span>
+          <span class="pcf">🏢 5. Kat</span>
+          <span class="pcf">🚗 1 Otopark</span>
+        </div>
+        <div class="pcard-cta">
+          <a href="#" class="pc-detail" onclick="openModal(3);return false">Detay Gör</a>
+          <a href="https://wa.me/905369195896?text=Merhaba%2C%20Maltepe%203%2B1%20kiralık%20daire%20için%20bilgi%20almak%20istiyorum." target="_blank" class="pc-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 5 -->
+    <div class="pcard rev d2" data-type="satilik-alt">
+      <div class="pcard-img">
+        <div class="img-placeholder img-p5">
+          <div class="img-label">Ümraniye · Dükkan</div>
+        </div>
+        <span class="pcard-badge badge-satilik-alt">Satılık Alt Kat</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-loc">📍 Ümraniye, İstanbul</div>
+        <div class="pcard-title">Ümraniye Ana Cadde Köşe Dükkan</div>
+        <div class="pcard-price">₺ 4.200.000 <span>TL</span></div>
+        <div class="pcard-features">
+          <span class="pcf">📐 65 m²</span>
+          <span class="pcf">🏪 Zemin Kat</span>
+          <span class="pcf">🚦 Köşe Başı</span>
+          <span class="pcf">🔑 Devren</span>
+        </div>
+        <div class="pcard-cta">
+          <a href="#" class="pc-detail" onclick="openModal(4);return false">Detay Gör</a>
+          <a href="https://wa.me/905369195896?text=Merhaba%2C%20Ümraniye%20köşe%20dükkan%20için%20bilgi%20almak%20istiyorum." target="_blank" class="pc-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kart 6 -->
+    <div class="pcard rev d3" data-type="satilik">
+      <div class="pcard-img">
+        <div class="img-placeholder img-p6">
+          <div class="img-label">Üsküdar · Tarihi Doku</div>
+        </div>
+        <span class="pcard-badge badge-satilik">Satılık</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-loc">📍 Üsküdar, İstanbul</div>
+        <div class="pcard-title">Üsküdar Tarihi Doku 2+1 Restored Daire</div>
+        <div class="pcard-price">₺ 5.900.000 <span>TL</span></div>
+        <div class="pcard-features">
+          <span class="pcf">🛏 2+1</span>
+          <span class="pcf">📐 105 m²</span>
+          <span class="pcf">🏛 Restore</span>
+          <span class="pcf">🌿 Bahçe</span>
+        </div>
+        <div class="pcard-cta">
+          <a href="#" class="pc-detail" onclick="openModal(5);return false">Detay Gör</a>
+          <a href="https://wa.me/905369195896?text=Merhaba%2C%20Üsküdar%20restored%20daire%20için%20bilgi%20almak%20istiyorum." target="_blank" class="pc-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="port-empty" id="portEmpty">Bu kategoride şu anda portföy bulunmamaktadır.</div>
+  </div>
+
+  <div style="text-align:center;margin-top:40px" class="rev d3">
+    <a href="#form" class="btn-p">Portföy Hakkında Bilgi Al →</a>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOut(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-img" id="mImg">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <span class="pcard-badge modal-badge" id="mBadge"></span>
+      <div class="modal-loc" id="mLoc"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-price" id="mPrice"></div>
+      <div class="modal-features" id="mFeatures"></div>
+      <div class="modal-desc" id="mDesc"></div>
+      <div class="modal-btns" id="mBtns"></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HİZMETLER -->
+<section id="hizmetler" class="sec-bg">
+  <div class="si">
+    <span class="tag rev">Hizmetlerimiz</span>
+    <h2 class="ttl rev d1">Satış & Kiralama<br><strong>Danışmanlığı</strong></h2>
+    <div class="srv-grid rev d2">
+      <div class="srv">
+        <div class="srv-n">01</div>
+        <h3>Dairenizi Satın</h3>
+        <p class="srv-p">Profesyonel pazarlama ile doğru alıcıya, doğru fiyata, doğru zamanda ulaşın.</p>
+        <ul class="srv-list">
+          <li>Doğru fiyat analizi ve değerleme</li>
+          <li>Profesyonel ilan metni hazırlama</li>
+          <li>Sosyal medya ve dijital reklam desteği</li>
+          <li>Alıcı görüşmelerinin yönetimi</li>
+          <li>Pazarlık ve kapanış süreci danışmanlığı</li>
+          <li>Tapu sürecinde yönlendirme ve destek</li>
+        </ul>
+        <a href="#form" class="srv-link">Bilgi Al →</a>
+      </div>
+      <div class="srv">
+        <div class="srv-n">02</div>
+        <h3>Güvenle Kiraya Verin</h3>
+        <p class="srv-p">Doğru kiracı adayı, sıfır zaman kaybı. Her adımda yanınızdayız.</p>
+        <ul class="srv-list">
+          <li>Kiracı adaylarının filtrelenmesi</li>
+          <li>Doğru kira bedeli analizi</li>
+          <li>Kapsamlı ilan ve tanıtım süreci</li>
+          <li>Randevu ve gösterim yönetimi</li>
+          <li>Kira kontratı sürecinde danışmanlık</li>
+          <li>Mal sahibinin zaman kaybını azaltan sistem</li>
+        </ul>
+        <a href="#form" class="srv-link">Bilgi Al →</a>
+      </div>
+      <div class="srv">
+        <div class="srv-n">03</div>
+        <h3>Portföy Bırakma</h3>
+        <p class="srv-p">Kendi dairenizi veya tanıdığınızın dairesini portföyümüze ekleyin.</p>
+        <ul class="srv-list">
+          <li>Kendi gayrimenkulünüzü bırakın</li>
+          <li>Tanıdığınızın gayrimenkulünü önerin</li>
+          <li>Dijital araçlarla doğru kitleye ulaşım</li>
+          <li>Profesyonel fotoğraf ve ilan hazırlama</li>
+          <li>Süreç takibi ve raporlama</li>
+          <li>Sonuç odaklı yönetim</li>
+        </ul>
+        <a href="#form" class="srv-link">Portföy Bırak →</a>
+      </div>
+      <div class="srv">
+        <div class="srv-n">04</div>
+        <h3>Yatırım Danışmanlığı</h3>
+        <p class="srv-p">İstanbul'da doğru yatırım için bölge analizi ve fırsatlar sunuyoruz.</p>
+        <ul class="srv-list">
+          <li>Yatırım amaçlı bölge analizi</li>
+          <li>Getiri hesaplama ve projeksiyon</li>
+          <li>Doğru lokasyon seçimi</li>
+          <li>Piyasa trend analizi</li>
+          <li>Portföy çeşitlendirme önerileri</li>
+          <li>Uzun vadeli danışmanlık</li>
+        </ul>
+        <a href="#form" class="srv-link">Danışmanlık Al →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAZAN KAZAN -->
+<section id="kazan" class="sec-navy">
+  <div class="si">
+    <span class="tag rev">Kazan Kazan Sistemi</span>
+    <h2 class="ttl rev d1">Portföy Öner,<br><em>Kazanç Fırsatı</em> Yakala</h2>
+    <p class="dsc rev d2">Satılık veya kiralık gayrimenkulünü değerlendirmek isteyen kişileri bize yönlendirin. Süreç olumlu sonuçlandığında kazanç paylaşımı fırsatı elde edin.</p>
+    <div class="ksteps">
+      <div class="kstep rev d1"><div class="kstep-inner"><div class="kstep-n">01</div><h3>Portföyü Önerin</h3><p>Gayrimenkulünü değerlendirmek isteyen kişiyi bize yönlendirin.</p></div></div>
+      <div class="kstep rev d2"><div class="kstep-inner"><div class="kstep-n">02</div><h3>Biz İletişime Geçelim</h3><p>Mal sahibiyle görüşerek süreci profesyonelce başlatıyoruz.</p></div></div>
+      <div class="kstep rev d3"><div class="kstep-inner"><div class="kstep-n">03</div><h3>Süreci Yönetelim</h3><p>Satış veya kiralamayı başından sonuna kadar yürütüyoruz.</p></div></div>
+      <div class="kstep rev d4"><div class="kstep-inner"><div class="kstep-n">04</div><h3>Kazanç Paylaşımı</h3><p>Olumlu sonuçta iş birliği kapsamında paylaşım değerlendirilir.</p></div></div>
+    </div>
+    <div class="knote rev d2"><strong>Not:</strong> Kazanç paylaşımı işlemin niteliğine ve iş birliği koşullarına göre değerlendirilir. Kesin bir ödeme taahhüdü içermez; her durum bireysel olarak görüşülür.</div>
+    <div style="margin-top:40px" class="rev d3">
+      <a href="#form" class="btn-g">Portföy Önermek İstiyorum →</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEDEN BİZ -->
+<section class="sec-bg">
+  <div class="si">
+    <span class="tag rev">Neden UK Realty?</span>
+    <h2 class="ttl rev d1">Fark Yaratanlar</h2>
+    <div class="why-grid">
+      <div class="wcard rev d1"><span class="w-icon">📱</span><h3>Modern Pazarlama</h3><p>Sosyal medya ve dijital kanallarla geniş kitleye erişim.</p></div>
+      <div class="wcard rev d2"><span class="w-icon">📍</span><h3>Bölge Analizi</h3><p>İstanbul'un tüm ilçelerinde doğru fiyat ve talep analizi.</p></div>
+      <div class="wcard rev d3"><span class="w-icon">👁</span><h3>Sosyal Medya Gücü</h3><p>Instagram ve dijital platformlarda profesyonel görünürlük.</p></div>
+      <div class="wcard rev d1"><span class="w-icon">🤝</span><h3>Güvenilir İletişim</h3><p>Şeffaf, dürüst ve kurumsal danışmanlık anlayışı.</p></div>
+      <div class="wcard rev d2"><span class="w-icon">⚡</span><h3>Hızlı Geri Dönüş</h3><p>Her başvuruya en kısa sürede yanıt veriyoruz.</p></div>
+      <div class="wcard rev d3"><span class="w-icon">📋</span><h3>Kurumsal Süreç</h3><p>Başlangıçtan kapanışa organize ve sistematik yönetim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form" class="sec">
+  <div class="form-wrap">
+    <div class="form-left rev">
+      <span class="tag">Bilgi Bırakın</span>
+      <h2>Bugün <em>İlk Adımı</em><br>Atın</h2>
+      <p>Satmak, kiraya vermek veya portföy bırakmak için formu doldurun — ya da doğrudan bizimle iletişime geçin.</p>
+      <div class="cinfo">
+        <a href="tel:05369195896" class="ci"><div class="ci-icon">📞</div><span>0536 919 58 96</span></a>
+        <a href="https://instagram.com/ukrealtyistanbul" target="_blank" class="ci"><div class="ci-icon">📷</div><span>@ukrealtyistanbul</span></a>
+        <a href="https://wa.me/905369195896" target="_blank" class="ci"><div class="ci-icon">💬</div><span>WhatsApp ile Anında Yaz</span></a>
+      </div>
+    </div>
+    <div class="form-card rev d2">
+      <div class="fgrid">
+        <div class="fg"><label>Ad Soyad</label><input id="fn" placeholder="Adınız Soyadınız"/></div>
+        <div class="fg"><label>Telefon</label><input id="fp" placeholder="05XX XXX XX XX"/></div>
+      </div>
+      <div class="fgrid">
+        <div class="fg"><label>İşlem Türü</label>
+          <select id="ft">
+            <option value="">Seçiniz...</option>
+            <option>Satılık</option><option>Kiralık</option><option>Portföy Öneriyorum</option><option>Yatırım Danışmanlığı</option>
+          </select>
+        </div>
+        <div class="fg"><label>İlçe / Mahalle</label><input id="fd" placeholder="Örn: Kadıköy, Moda"/></div>
+      </div>
+      <div class="fg"><label>Kısa Açıklama</label><textarea id="fm" placeholder="Gayrimenkulünüz hakkında kısa bilgi..."></textarea></div>
+      <button class="wa-submit" onclick="sendWA()">📱 &nbsp;WhatsApp ile Gönder</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <span class="tag rev" style="display:block;margin-bottom:14px">Harekete Geçin</span>
+  <h2 class="rev d1">Daireniz İçin Bugün<br><em>İlk Adımı</em> Atın</h2>
+  <p class="rev d2">Satış, kiralama veya portföy için hemen iletişime geçin.</p>
+  <div class="cta-btns rev d3">
+    <a href="#form" class="btn-p">Satış İçin Bilgi Bırak</a>
+    <a href="#form" class="btn-o">Kiralama İçin Bilgi Bırak</a>
+    <a href="#form" class="btn-g">Portföy Öner</a>
+    <a href="https://wa.me/905369195896" target="_blank" class="btn-wa">💬 WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="iletisim" class="footer">
+  <div class="footer-inner">
+    <div class="ftop">
+      <div>
+        <div class="flogo">UK Realty <em>Istanbul</em></div>
+        <p class="fdesc">İstanbul'da satılık, kiralık ve portföy yönetimi için modern gayrimenkul danışmanlığı.</p>
+        <div class="fsocial">
+          <a href="https://instagram.com/ukrealtyistanbul" target="_blank" class="fs-icon">📷</a>
+          <a href="https://wa.me/905369195896" target="_blank" class="fs-icon">💬</a>
+          <a href="tel:05369195896" class="fs-icon">📞</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Hizmetler</h4>
+        <a href="#hizmetler">Satış Danışmanlığı</a>
+        <a href="#hizmetler">Kiralama Danışmanlığı</a>
+        <a href="#hizmetler">Portföy Bırakma</a>
+        <a href="#hizmetler">Yatırım Danışmanlığı</a>
+      </div>
+      <div class="fcol">
+        <h4>Keşfet</h4>
+        <a href="#portfoy">Güncel Portföy</a>
+        <a href="#kazan">Kazan Kazan</a>
+        <a href="#form">Bilgi Bırak</a>
+      </div>
+      <div class="fcol">
+        <h4>İletişim</h4>
+        <a href="tel:05369195896">0536 919 58 96</a>
+        <a href="https://instagram.com/ukrealtyistanbul" target="_blank">@ukrealtyistanbul</a>
+        <a href="https://wa.me/905369195896" target="_blank">WhatsApp</a>
+        <a href="#">İstanbul, Türkiye</a>
+      </div>
+    </div>
+    <hr class="fline"/>
+    <div class="fbot">
+      <span>© 2025 UK Realty Istanbul. Tüm hakları saklıdır.</span>
+      <span>İstanbul, Türkiye</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('a,button,.wcard,.pcard,.kstep,.srv').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('hov');curR.classList.add('hov')});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('hov');curR.classList.remove('hov')});
+});
+
+// ── HEADER ──
+window.addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('sc',scrollY>40));
+
+// ── MOBILE NAV ──
+function toggleNav(){document.getElementById('mobNav').classList.toggle('open')}
+
+// ── SCROLL REVEAL ──
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve?.[e.target]}});
+},{threshold:.1}).observe||(()=>{});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>observer.observe(el));
+
+// ── 3D CARD MOUSE TILT ──
+const h3d=document.getElementById('h3d');
+if(h3d){
+  document.addEventListener('mousemove',e=>{
+    const r=h3d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const dx=(e.clientX-cx)/window.innerWidth,dy=(e.clientY-cy)/window.innerHeight;
+    h3d.style.transform=`rotateY(${dx*18-6}deg) rotateX(${-dy*12}deg)`;
+  });
+}
+
+// ── 3D STEP TILT ──
+document.querySelectorAll('.kstep').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.querySelector('.kstep-inner').style.transform=`rotateX(${-y*12}deg) rotateY(${x*12}deg)`;
+  });
+  el.addEventListener('mouseleave',()=>el.querySelector('.kstep-inner').style.transform='');
+});
+
+// ── PORTFOLIO FILTER ──
+function filterPort(type,btn){
+  document.querySelectorAll('.pf').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards=document.querySelectorAll('.pcard');
+  let vis=0;
+  cards.forEach(c=>{
+    if(type==='tumu'||c.dataset.type===type){c.style.display='';vis++}
+    else c.style.display='none';
+  });
+  document.getElementById('portEmpty').style.display=vis===0?'block':'none';
+}
+
+// ── MODAL DATA ──
+const listings=[
+  {type:'satilik',badge:'badge-satilik',label:'Satılık',loc:'📍 Ataşehir, İstanbul',title:'Ataşehir Premium Residence 3+1',price:'₺ 7.500.000',img:'img-p2',imgLabel:'Ataşehir · Residence',features:[{v:'3+1',l:'Oda'},{v:'148 m²',l:'Net Alan'},{v:'12',l:'Kat'},{v:'2',l:'Otopark'}],desc:'Ataşehir\'in prestijli residence projesinde, 12. katta konumlanan bu 3+1 daire, panoramik şehir manzarası ve üst düzey sosyal olanakları ile yatırımcı ve son kullanıcıya hitap etmektedir. İkiz asansör, kapalı otopark, yüzme havuzu ve 24 saat güvenlik sistemine sahip projede, daire yüksek kaliteli malzeme ve iç tasarımla teslim edilmektedir.',wa:'Merhaba%2C%20Ataşehir%203%2B1%20Residence%20için%20bilgi%20almak%20istiyorum.'},
+  {type:'kiralik',badge:'badge-kiralik',label:'Kiralık',loc:'📍 Kadıköy, İstanbul',title:'Kadıköy Merkez 2+1 Modern Daire',price:'₺ 38.000 / Ay',img:'img-p3',imgLabel:'Kadıköy · Modern Daire',features:[{v:'2+1',l:'Oda'},{v:'90 m²',l:'Net Alan'},{v:'3',l:'Kat'},{v:'1',l:'Balkon'}],desc:'Kadıköy merkeze yürüme mesafesinde, 3. katta konumlanan modern tasarımlı 2+1 daire. Yüksek tavanlar, geniş pencereler ve açık plan mutfağıyla ferah bir yaşam alanı sunan daire, ulaşım kolaylığı ve sosyal yaşam imkânlarıyla öne çıkmaktadır. Evcil hayvan kabul edilmektedir.',wa:'Merhaba%2C%20Kadıköy%202%2B1%20kiralık%20daire%20için%20bilgi%20almak%20istiyorum.'},
+  {type:'satilik',badge:'badge-satilik',label:'Satılık',loc:'📍 Beşiktaş, İstanbul',title:'Beşiktaş Deniz Manzaralı 4+1 Villa Dairesi',price:'₺ 18.500.000',img:'img-p1',imgLabel:'Beşiktaş · Deniz Manzaralı',features:[{v:'4+1',l:'Oda'},{v:'220 m²',l:'Net Alan'},{v:'Penthouse',l:'Kat'},{v:'Deniz',l:'Manzara'}],desc:'Beşiktaş\'ın en değerli noktasında, üst katta konumlanan bu penthouse daire, Boğaz manzarasıyla eşsiz bir yaşam sunmaktadır. Özel teras, akıllı ev sistemi, dubleks tasarım ve lüks iç mimari ile hem yaşam hem de yatırım için biçilmiş kaftandır. Üst düzey güvenlik ve özel otopark dahildir.',wa:'Merhaba%2C%20Beşiktaş%204%2B1%20deniz%20manzaralı%20daire%20için%20bilgi%20almak%20istiyorum.'},
+  {type:'kiralik',badge:'badge-kiralik',label:'Kiralık',loc:'📍 Maltepe, İstanbul',title:'Maltepe Sahil 3+1 Geniş Aile Dairesi',price:'₺ 28.000 / Ay',img:'img-p4',imgLabel:'Maltepe · Aile Dairesi',features:[{v:'3+1',l:'Oda'},{v:'130 m²',l:'Net Alan'},{v:'5',l:'Kat'},{v:'1',l:'Otopark'}],desc:'Maltepe sahiline 5 dakika yürüme mesafesinde, bakımlı bir sitede 5. katta konumlanan 3+1 aile dairesi. Geniş salon, ebeveyn banyolu ana yatak odası ve ferah balkon ile konforlu bir yaşam sunan daire, toplumun her kesimine uygun fiyat ve lokasyonu ile öne çıkmaktadır.',wa:'Merhaba%2C%20Maltepe%203%2B1%20kiralık%20daire%20için%20bilgi%20almak%20istiyorum.'},
+  {type:'satilik-alt',badge:'badge-satilik-alt',label:'Satılık Alt Kat',loc:'📍 Ümraniye, İstanbul',title:'Ümraniye Ana Cadde Köşe Dükkan',price:'₺ 4.200.000',img:'img-p5',imgLabel:'Ümraniye · Dükkan',features:[{v:'65 m²',l:'Alan'},{v:'Zemin',l:'Kat'},{v:'Köşe Başı',l:'Konum'},{v:'Devren',l:'Durum'}],desc:'Ümraniye\'nin yoğun işlek caddesi üzerinde köşe başı konumda, yüksek trafik potansiyeline sahip ticari gayrimenkul. Devren satış seçeneği ile birlikte sunulan dükkan, perakende, café veya ofis kullanımına uygundur. Cephesi geniş, cam vitrinli yapısı ile maksimum görünürlük sağlamaktadır.',wa:'Merhaba%2C%20Ümraniye%20köşe%20dükkan%20için%20bilgi%20almak%20istiyorum.'},
+  {type:'satilik',badge:'badge-satilik',label:'Satılık',loc:'📍 Üsküdar, İstanbul',title:'Üsküdar Tarihi Doku 2+1 Restored Daire',price:'₺ 5.900.000',img:'img-p6',imgLabel:'Üsküdar · Tarihi Doku',features:[{v:'2+1',l:'Oda'},{v:'105 m²',l:'Net Alan'},{v:'Restore',l:'Durum'},{v:'Bahçe',l:'İmkân'}],desc:'Üsküdar\'ın tarihi dokusunda, özgün mimarisini koruyan restore edilmiş 2+1 daire. Yüksek tavanlar, özgün ahşap zemin ve Boğaz\'a yakın konumuyla bu benzersiz mülk, hem tarihi atmosferi seven hem de kaliteli yaşam arayan alıcılar için ideal bir fırsat sunmaktadır. Özel kullanım bahçesi mevcuttur.',wa:'Merhaba%2C%20Üsküdar%20restored%20daire%20için%20bilgi%20almak%20istiyorum.'}
+];
+
+function openModal(i){
+  const d=listings[i];
+  document.getElementById('mImg').innerHTML=`<button class="modal-close" onclick="closeModal()">✕</button><div class="img-placeholder ${d.img}" style="height:100%"><div class="img-label">${d.imgLabel}</div></div>`;
+  document.getElementById('mBadge').className=`pcard-badge modal-badge ${d.badge}`;
+  document.getElementById('mBadge').textContent=d.label;
+  document.getElementById('mLoc').textContent=d.loc;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mPrice').textContent=d.price;
+  document.getElementById('mFeatures').innerHTML=d.features.map(f=>`<div class="mf"><div class="mf-val">${f.v}</div><div class="mf-label">${f.l}</div></div>`).join('');
+  document.getElementById('mDesc').textContent=d.desc;
+  document.getElementById('mBtns').innerHTML=`<a href="https://wa.me/905369195896?text=${d.wa}" target="_blank" class="btn-wa" style="flex:1">💬 WhatsApp ile Sor</a><a href="#form" class="btn-p" style="flex:1" onclick="closeModal()">Bilgi Formu Doldur</a>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOut(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+
+// ── WA FORM ──
+function sendWA(){
+  const msg=`Merhaba, UK Realty Istanbul web sitesi üzerinden bilgi bırakmak istiyorum.\n\nAd Soyad: ${document.getElementById('fn').value}\nTelefon: ${document.getElementById('fp').value}\nİşlem Türü: ${document.getElementById('ft').value}\nİlçe/Mahalle: ${document.getElementById('fd').value}\nAçıklama: ${document.getElementById('fm').value}`;
+  window.open('https://wa.me/905369195896?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
